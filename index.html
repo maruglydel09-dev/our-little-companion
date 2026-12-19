@@ -90,7 +90,14 @@ function petSVG(){
  if(state.species==="kitty") ears='<path d="M65 91 L66 27 Q69 13 81 27 L111 67Z" fill="'+c+'" stroke="#b99da9" stroke-width="2"/><path d="M175 91 L174 27 Q171 13 159 27 L129 67Z" fill="'+c+'" stroke="#b99da9" stroke-width="2"/><path d="M75 55 L76 37 L91 65Z M165 55 L164 37 L149 65Z" fill="#f4dce1"/>';
  if(state.species==="bear") ears='<circle cx="77" cy="78" r="25" fill="'+c+'"/><circle cx="163" cy="78" r="25" fill="'+c+'"/><circle cx="77" cy="78" r="12" fill="#f3dce0"/><circle cx="163" cy="78" r="12" fill="#f3dce0"/>';
  const body=state.species==="blob"?'<path d="M47 153 Q38 78 82 81 Q103 56 120 78 Q144 56 163 81 Q205 82 193 153 Q188 194 120 194 Q52 194 47 153Z"':'<ellipse cx="120" cy="133" rx="77" ry="72"/>';
- const face='<ellipse cx="94" cy="130" rx="5" ry="7" fill="#574b58"/><ellipse cx="146" cy="130" rx="5" ry="7" fill="#574b58"/><ellipse cx="79" cy="145" rx="11" ry="6" fill="#e9aeb9" opacity=".7"/><ellipse cx="161" cy="145" rx="11" ry="6" fill="#e9aeb9" opacity=".7"/><path d="M115 145 Q120 151 125 145" fill="none" stroke="#806779" stroke-width="2.5" stroke-linecap="round"/>';
+ const expression=state.expression||"happy";
+ let eyes='<ellipse cx="94" cy="130" rx="5" ry="7" fill="#574b58"/><ellipse cx="146" cy="130" rx="5" ry="7" fill="#574b58"/>';
+ let mouth='<path d="M115 145 Q120 151 125 145" fill="none" stroke="#806779" stroke-width="2.5" stroke-linecap="round"/>';
+ if(expression==="sleepy") { eyes='<path d="M86 132 Q94 138 102 132 M138 132 Q146 138 154 132" fill="none" stroke="#574b58" stroke-width="3" stroke-linecap="round"/>'; mouth='<path d="M116 147 Q120 151 124 147" fill="none" stroke="#806779" stroke-width="2.5" stroke-linecap="round"/>'; }
+ if(expression==="excited") { eyes='<path d="M86 132 Q94 119 102 132 M138 132 Q146 119 154 132" fill="none" stroke="#574b58" stroke-width="3.5" stroke-linecap="round"/>'; mouth='<path d="M112 143 Q120 158 128 143Z" fill="#a96f83"/>'; }
+ if(expression==="surprised") { eyes='<circle cx="94" cy="130" r="7" fill="#574b58"/><circle cx="146" cy="130" r="7" fill="#574b58"/><circle cx="96" cy="127" r="2" fill="#fff"/><circle cx="148" cy="127" r="2" fill="#fff"/>'; mouth='<ellipse cx="120" cy="148" rx="5" ry="7" fill="#a96f83"/>'; }
+ if(expression==="love") { eyes='<path d="M94 136 C72 121 82 111 94 124 C106 111 116 121 94 136Z M146 136 C124 121 134 111 146 124 C158 111 168 121 146 136Z" fill="#d77c9f"/>'; mouth='<path d="M112 145 Q120 155 128 145" fill="none" stroke="#806779" stroke-width="2.5" stroke-linecap="round"/>'; }
+ const face=eyes+'<ellipse cx="79" cy="145" rx="11" ry="6" fill="#e9aeb9" opacity=".7"/><ellipse cx="161" cy="145" rx="11" ry="6" fill="#e9aeb9" opacity=".7"/>'+mouth;
  let accessory="";
  if(state.accessory==="bow")accessory='<path d="M103 79 Q82 58 80 78 Q81 96 108 88 Q120 99 132 88 Q160 96 160 78 Q157 58 137 79 L120 85Z" fill="#d98eae" stroke="#fff" stroke-width="2"/><circle cx="120" cy="86" r="6" fill="#f7d7e4"/>';
  if(state.accessory==="flower")accessory='<g transform="translate(153 78)"><circle cx="0" cy="-9" r="7" fill="#f4b8c8"/><circle cx="9" cy="0" r="7" fill="#f4b8c8"/><circle cx="0" cy="9" r="7" fill="#f4b8c8"/><circle cx="-9" cy="0" r="7" fill="#f4b8c8"/><circle r="5" fill="#f5d88f"/></g>';
@@ -109,7 +116,12 @@ function render(){
 }
 function pick(lines){return lines[Math.floor(Math.random()*lines.length)]}
 function needLine(){if(state.sleeping)return pick(["Shhh… tiny dream party. Zzz ♡","Five more minutes under this cozy blanket…"]);if(state.food<=45)return pick(["My tummy is making tiny rumble sounds… 🍓","Could I have a little snack, please?","I think it is snack o’clock!"]);if(state.clean<=45)return pick(["Bubble bath, please? I want to feel all fluffy! 🫧","I may have collected a little too much dust… bath time?","Can we visit the bubbly bathroom?"]);if(state.energy<=35)return pick(["My little paws need a rest… 🌙","A tiny nap sounds lovely right now.","Can we curl up somewhere cozy?"]);if(state.joy<=40)return pick(["Can we play something together? 🎾","I have extra wiggles to use up!","Let’s find a fun little game!"]);return pick(["Hi hi! I’m happy you’re here. ♡","Wanna cuddle or play?","I wonder what little adventure we’ll have today!","You make this room feel like home."]);}
-function say(line){state.speech=line;const el=$("petSpeech");if(el)el.textContent=line;}
+function say(line,expression){
+ state.speech=line;
+ if(expression)state.expression=expression;
+ else {const t=line.toLowerCase();state.expression=/sleep|dream|nap|tuck|goodnight|rest/.test(t)?"sleepy":/love|cuddle|hug|squish|favorite/.test(t)?"love":/wow|surprise|oh!/.test(t)?"surprised":/again|fun|play|chase|wiggle|yay|excited/.test(t)?"excited":"happy";}
+ const el=$("petSpeech");if(el)el.textContent=line;
+}
 function toast(msg){const el=$("toast");el.textContent=msg;el.classList.add("show");clearTimeout(moodTimer);moodTimer=setTimeout(()=>el.classList.remove("show"),1900)}
 function remember(message){state.memories=state.memories||[];state.memories.unshift({message,time:new Date().toLocaleString()});state.memories=state.memories.slice(0,30)}
 function act(a){
@@ -147,7 +159,7 @@ function openActivity(kind){
   bath:{title:"Bath time 🫧",items:[["🧴","Soap"],["🚿","Rinse"],["🛁","Bubble tub"],["🧺","Towel"]]}
  };
  const cfg=configs[kind];if(!cfg)return;
- let bathStep=0,playTaps=0;
+ let bathStep=0;
  stage.classList.add("activity-mode");
  function pose(name){pet.classList.remove("activity-feed","activity-cuddle","activity-play","activity-bath","activity-sleep","activity-wake");pet.classList.add("activity-"+name);}
  function note(t){$("roomActivityNote").textContent=t;}
@@ -162,7 +174,7 @@ function openActivity(kind){
  function choose(i){
   if(kind==="feed"){const [em,label]=cfg.items[i];state.food=Math.min(100,state.food+({0:16,1:13,2:12,3:14}[i]));state.joy=Math.min(100,state.joy+4);pose("feed");say(pick(["Nom nom nom! 🍓","A delicious little treat!","My tummy is happy now!"]));note(state.name+" enjoys a "+label.toLowerCase()+"!");finish("Shared a "+label.toLowerCase()+" snack");toast("Yummy snack time!");}
   if(kind==="pet"){const [em,label]=cfg.items[i];state.love=Math.min(100,state.love+({0:15,1:9,2:11}[i]));state.joy=Math.min(100,state.joy+4);pose(i===0?"cuddle":"cuddle");say(i===0?"Big squish! I feel so safe with you. ♡":pick(["That feels nice!","Hehe, gentle pats!","My little head says thank you!"]));note("Your companion leans into the affection. ♡");finish("Shared a "+label.toLowerCase());}
-  if(kind==="play"){const [em,label]=cfg.items[i];pose("play");say("Chase it! I’m ready!");playTaps=0;note("Tap the toy area three times to play!");const wrap=$("pet").parentElement;const handler=()=>{playTaps++;note("Playful wiggles: "+playTaps+" / 3");if(playTaps>=3){wrap.removeEventListener("click",handler);state.joy=Math.min(100,state.joy+16);state.energy=Math.max(0,state.energy-5);say("Again again! That was fun!");finish("Played together with the "+label.toLowerCase());toast("That was fun! ✨")}};wrap.addEventListener("click",handler,{once:false});}
+  if(kind==="play"){const [em,label]=cfg.items[i];pose("play");state.joy=Math.min(100,state.joy+12);state.energy=Math.max(0,state.energy-3);const lines={"Yarn ball":"Wheee! I love chasing the yarn! 🧶","Bouncy ball":"Boing boing! Catch it! ⚽","Magic wand":"Ooooh, sparkles! Did I do magic? 🪄","Plushie":"Best plushie cuddle-friend ever! 🧸"};say(lines[label]||"That was so much fun!","excited");note("You played with the "+label.toLowerCase()+". Your companion is doing happy little wiggles!");finish("Played together with the "+label.toLowerCase());toast("Playtime! ✨");}
   if(kind==="rest"){if(i===0){state.sleeping=true;state.energy=Math.min(100,state.energy+18);pose("sleep");say("Tucking in now… see you in dreamland! 🌙");note("Your friend curls up for a peaceful nap.");finish("Tucked "+state.name+" in for a nap");}else{state.sleeping=false;pose("wake");say("Good morning! Did you dream too? ☀️");note("A big sleepy stretch… welcome back!");finish(state.name+" woke up gently");}}
   if(kind==="bath"){if(i===0){bathStep=1;pose("bath");say("Hehe, that tickles! 🫧");note("A gentle soap scrub. Next: rinse!");}else if(i===1&&bathStep>=1){bathStep=2;pose("bath");say("Warm water… la la la!");note("Rinsing away the bubbles. Next: bubble tub!");}else if(i===2&&bathStep>=2){bathStep=3;pose("bath");say("Bubble bubble! This is the coziest bath!");note("Splish splash! One last step: towel dry.");}else if(i===3&&bathStep>=3){bathStep=4;pose("cuddle");state.clean=Math.min(100,state.clean+25);state.joy=Math.min(100,state.joy+5);say("Fresh, fluffy, and ready for cuddles! ♡");note("All dry, warm, and fluffy!");finish("Enjoyed a warm bubble bath and towel dry");toast("Squeaky clean! 🫧");}else{note("Let's follow the steps in order: soap, rinse, bubble tub, towel.");}}
   persist();render();
