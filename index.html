@@ -135,7 +135,7 @@ function petSVG(){
 function render(){
  ["pose-sit","pose-lie","pose-stretch","pose-walk"].forEach(c=>$("pet").classList.remove(c));
  $("pet").innerHTML=petSVG();
- const stageEl=document.querySelector(".stage");const activityOpen=$("roomActivity").classList.contains("active");stageEl.className="panel stage room-"+(state.room||"classic")+(activityOpen?" activity-mode":"");$("pet").classList.toggle("sleep",state.sleeping);$("pet").classList.toggle("expression-"+(state.expression||"happy"),true);$("pet").classList.toggle("idle-roam",!state.sleeping&&!activityOpen);
+ const stageEl=document.querySelector(".stage");const activityOpen=$("roomActivity").classList.contains("active");stageEl.className="panel stage room-"+(state.room||"classic")+(activityOpen?" activity-mode":"");$("pet").classList.toggle("sleep",state.sleeping);["expression-blink","expression-pout","expression-curious","expression-embarrassed","expression-laugh"].forEach(c=>$("pet").classList.remove(c));$("pet").classList.add("expression-"+(state.expression||"happy"));$("pet").classList.toggle("idle-roam",!state.sleeping&&!activityOpen);
  $("petName").textContent=state.name;$("nameInput").value=state.name;
  const mood=state.sleeping?"Taking a tiny cozy nap.":state.lastMood||"Just happy to be here with you.";
  $("mood").textContent=mood; $("petSpeech").textContent=state.speech||needLine();$("statusText").textContent=state.sleeping?"Dreaming little dreams":"Feeling cozy";
@@ -148,7 +148,7 @@ function say(line,expression){
  state.speech=line;
  if(expression)state.expression=expression;
  else {const t=line.toLowerCase();state.expression=/sleep|dream|nap|tuck|goodnight|rest/.test(t)?"sleepy":/love|cuddle|hug|squish|favorite/.test(t)?"love":/wow|surprise|oh!/.test(t)?"surprised":/again|fun|play|chase|wiggle|yay|excited/.test(t)?"excited":"happy";}
- const el=$("petSpeech");if(el)el.textContent=line;
+ const petEl=$("pet");if(petEl){petEl.innerHTML=petSVG();["expression-blink","expression-pout","expression-curious","expression-embarrassed","expression-laugh"].forEach(c=>petEl.classList.remove(c));petEl.classList.add("expression-"+(state.expression||"happy"));}const el=$("petSpeech");if(el)el.textContent=line;
 }
 function toast(msg){const el=$("toast");el.textContent=msg;el.classList.add("show");clearTimeout(moodTimer);moodTimer=setTimeout(()=>el.classList.remove("show"),1900)}
 function remember(message){state.memories=state.memories||[];state.memories.unshift({message,time:new Date().toLocaleString()});state.memories=state.memories.slice(0,30)}
