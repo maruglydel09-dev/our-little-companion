@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f8edf0">
+<title>Our Little Companion</title>
+<style>
+:root{--ink:#574b58;--muted:#9b8998;--pink:#e8b8c8;--cream:#fffaf5;--lav:#e9e3f4;--green:#dce9dc;--shadow:0 14px 40px #80687918}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 10% 5%,#fff4ee,transparent 34%),linear-gradient(145deg,#f8edf0,#f1eff8 55%,#eef4ec);color:var(--ink);font-family:ui-rounded,"Nunito",system-ui,-apple-system,sans-serif;min-height:100svh;padding:env(safe-area-inset-top) 16px env(safe-area-inset-bottom)}
+button,input{font:inherit}button{border:0;cursor:pointer;color:inherit}.wrap{max-width:940px;margin:auto;padding:22px 0 30px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}.brand small{display:block;color:var(--muted);letter-spacing:.13em;text-transform:uppercase;font-size:10px;font-weight:800}.brand h1{font-size:clamp(22px,5vw,30px);margin:3px 0 0;letter-spacing:-.04em}.save{background:#ffffffa8;border:1px solid #fff;padding:10px 13px;border-radius:99px;font-size:12px;color:#887789}
+.grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(250px,.7fr);gap:16px}.panel{background:#ffffffb8;border:1px solid #fff;border-radius:26px;box-shadow:var(--shadow);padding:18px}.stage{min-height:410px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;overflow:hidden;position:relative;background:linear-gradient(180deg,#fff8f4,#f4edf7 68%,#e9e8f1)}.stage:before,.stage:after{content:"✦";position:absolute;color:#e3cbd7;font-size:19px}.stage:before{top:25px;left:10%}.stage:after{top:65px;right:12%;font-size:13px}.roomtop{width:100%;display:flex;justify-content:space-between;align-items:center;color:#a18c9d;font-size:12px}.roomtop strong{color:#786778;font-size:13px}.pet-wrap{width:100%;display:flex;align-items:center;justify-content:center;flex:1;min-height:235px;position:relative}.pet-wrap:after{content:"";position:absolute;width:210px;height:24px;border-radius:50%;background:#9c829a1a;bottom:25px;filter:blur(4px)}#pet{width:min(72%,260px);height:220px;z-index:1;overflow:visible;animation:bob 3.4s ease-in-out infinite;filter:drop-shadow(0 9px 6px #79657916)}#pet.sleep{animation:none;transform:translateY(9px)}@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}.petname{font-size:21px;font-weight:850;margin:0}.mood{font-size:12px;color:#9c8798;margin:5px 0 13px}.floor{display:flex;gap:8px;align-items:center;justify-content:center;padding:11px 15px;background:#ffffff9c;border-radius:99px;font-size:11px;color:#927e8d;margin-bottom:2px}.side{display:flex;flex-direction:column;gap:14px}.section-title{font-size:14px;font-weight:850;margin:0 0 12px}.stats{display:grid;gap:12px}.statline{display:grid;grid-template-columns:75px 1fr 30px;align-items:center;gap:8px;font-size:12px}.track{height:8px;border-radius:9px;background:#eee8ee;overflow:hidden}.fill{height:100%;width:75%;border-radius:9px;background:linear-gradient(90deg,#e7b4c6,#d6c6e9);transition:width .3s}.statline:nth-child(2) .fill{background:linear-gradient(90deg,#c8dcbf,#e3d7b5)}.statline:nth-child(3) .fill{background:linear-gradient(90deg,#c7d5e8,#d8c9e8)}.statline:nth-child(4) .fill{background:linear-gradient(90deg,#f0d5b5,#e9b8c8)}.actions{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.action{background:#fff;border:1px solid #f0e7ee;border-radius:16px;padding:12px 9px;display:flex;align-items:center;gap:9px;text-align:left;transition:transform .15s,background .15s}.action:active{transform:scale(.97);background:#fff6fa}.action .emoji{font-size:21px}.action b{display:block;font-size:12px}.action small{display:block;font-size:10px;color:#a28e9d;margin-top:2px}.hint{font-size:11px;color:#a08c9b;line-height:1.5;margin:10px 2px 0}.bottom{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-top:15px;color:#9c8998;font-size:10px}.pill{border-radius:99px;padding:8px 11px;background:#f7eff4;color:#927c8e;font-size:11px}.modal{position:fixed;inset:0;background:#4d3e4c66;display:none;align-items:center;justify-content:center;padding:18px;z-index:5}.modal.open{display:flex}.dialog{background:#fffaf7;border-radius:25px;padding:22px;width:min(100%,440px);box-shadow:0 20px 70px #47334844;max-height:90svh;overflow:auto}.dialog h2{margin:0 0 6px;font-size:21px}.dialog p{font-size:12px;color:#9a8795;line-height:1.5;margin:0 0 16px}.choices{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0 16px}.choice{background:#f5edf3;border:2px solid transparent;border-radius:15px;padding:9px 4px;font-size:11px}.choice.selected{border-color:#d9aabe;background:#fff4f8}.choice .mini{font-size:26px;display:block;margin-bottom:4px}.swatches{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0 18px}.swatch{width:31px;height:31px;border-radius:50%;border:3px solid white;box-shadow:0 0 0 1px #dfd2dc}.swatch.selected{box-shadow:0 0 0 2px #9f7d98}.field{width:100%;border:1px solid #eadde6;border-radius:13px;padding:12px;background:#fff;font-size:14px;outline:none}.primary{background:#dbaec1;color:#fff;border-radius:99px;padding:12px 18px;font-weight:800;font-size:13px}.secondary{background:#f2eaf1;color:#8b7888;border-radius:99px;padding:12px 16px;font-size:13px}.dialog-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}.toast{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom));left:50%;transform:translate(-50%,20px);background:#625264;color:white;border-radius:99px;padding:11px 17px;font-size:12px;opacity:0;transition:.25s;pointer-events:none;z-index:9;white-space:nowrap}.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:680px){body{padding-left:12px;padding-right:12px}.wrap{padding-top:17px}.grid{grid-template-columns:1fr}.stage{min-height:350px;padding:16px}.pet-wrap{min-height:205px}.side{display:grid;grid-template-columns:1fr}.panel{border-radius:22px}.actions{grid-template-columns:repeat(4,minmax(0,1fr))}.action{padding:10px 5px;display:flex;flex-direction:column;text-align:center;gap:4px}.action .emoji{font-size:22px}.action small{display:none}.action b{font-size:10px}.bottom{padding:0 3px}.choices{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:370px){.actions{grid-template-columns:repeat(2,1fr)}.action{flex-direction:row;text-align:left;padding:11px}.action small{display:block}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="brand"><small>A tiny shared-world idea</small><h1>Our Little Companion <span>♡</span></h1></div><button class="save" id="customizeTop">✿ Customize</button></header>
+<main class="grid">
+<section class="panel stage">
+<div class="roomtop"><strong>♡ our cozy little room</strong><span id="dayLabel">A lovely day</span></div>
+<div class="pet-wrap"><svg id="pet" viewBox="0 0 240 220" role="img" aria-label="Your little companion"></svg></div>
+<div style="text-align:center"><h2 class="petname" id="petName">Mochi</h2><p class="mood" id="mood">Just happy to be here with you.</p></div>
+<div class="floor"><span>☁</span><span id="statusText">Feeling cozy</span><span>✦</span></div>
+</section>
+<aside class="side">
+<section class="panel"><h3 class="section-title">Little feelings</h3><div class="stats" id="stats">
+<div class="statline"><span>Fullness</span><div class="track"><div class="fill" id="foodBar"></div></div><b id="foodVal">80</b></div>
+<div class="statline"><span>Joy</span><div class="track"><div class="fill" id="joyBar"></div></div><b id="joyVal">80</b></div>
+<div class="statline"><span>Energy</span><div class="track"><div class="fill" id="energyBar"></div></div><b id="energyVal">80</b></div>
+<div class="statline"><span>Affection</span><div class="track"><div class="fill" id="loveBar"></div></div><b id="loveVal">80</b></div>
+</div><p class="hint">These are just for fun, not a timer. Your little friend will never get sick or sad because you were away.</p></section>
+<section class="panel"><h3 class="section-title">Spend a little time together</h3><div class="actions">
+<button class="action" data-action="feed"><span class="emoji">🍓</span><span><b>Snack</b><small>A yummy treat</small></span></button>
+<button class="action" data-action="play"><span class="emoji">🧸</span><span><b>Play</b><small>Have some fun</small></span></button>
+<button class="action" data-action="pet"><span class="emoji">♡</span><span><b>Cuddle</b><small>A little affection</small></span></button>
+<button class="action" data-action="rest"><span class="emoji">🌙</span><span><b>Rest</b><small>Cozy nap time</small></span></button>
+</div></section>
+</aside>
+</main>
+<footer class="bottom"><span>Made for two, cared for together ♡</span><button class="pill" id="resetBtn">Start a new little friend</button></footer>
+</div>
+<div class="modal" id="customModal"><div class="dialog"><h2>Meet your little friend</h2><p>Choose a look you both like. You can change it anytime.</p>
+<label style="font-size:12px;font-weight:800">Choose a shape</label><div class="choices" id="speciesChoices">
+<button class="choice selected" data-species="bunny"><span class="mini">🐰</span>Bunny</button><button class="choice" data-species="kitty"><span class="mini">🐱</span>Kitty</button><button class="choice" data-species="bear"><span class="mini">🐻</span>Bear</button><button class="choice" data-species="blob"><span class="mini">☁️</span>Blob</button>
+</div>
+<label style="font-size:12px;font-weight:800">Pick a color</label><div class="swatches" id="colors">
+<button class="swatch selected" data-color="#e9c7c4" style="background:#e9c7c4" aria-label="Rose"></button><button class="swatch" data-color="#c9d9ca" style="background:#c9d9ca" aria-label="Sage"></button><button class="swatch" data-color="#d4c9e8" style="background:#d4c9e8" aria-label="Lilac"></button><button class="swatch" data-color="#f0d7a9" style="background:#f0d7a9" aria-label="Butter"></button><button class="swatch" data-color="#c8d9e8" style="background:#c8d9e8" aria-label="Sky"></button><button class="swatch" data-color="#c9b6a9" style="background:#c9b6a9" aria-label="Mocha"></button>
+</div>
+<label style="font-size:12px;font-weight:800;display:block;margin-bottom:7px" for="nameInput">Give them a name</label><input class="field" id="nameInput" maxlength="18" placeholder="e.g. Mochi">
+<div class="dialog-actions"><button class="secondary" id="cancelCustomize">Not now</button><button class="primary" id="saveCustomize">Let's meet!</button></div>
+</div></div>
+<div class="toast" id="toast"></div>
+<script>
+const defaults={name:"Mochi",species:"bunny",color:"#e9c7c4",food:80,joy:80,energy:80,love:80};
+let state={...defaults,...(JSON.parse(localStorage.getItem("littleCompanion")||"{}"))};
+let moodTimer;
+const $=id=>document.getElementById(id);
+function persist(){localStorage.setItem("littleCompanion",JSON.stringify(state));}
+function petSVG(){
+ const c=state.color;let ears="";
+ if(state.species==="bunny") ears='<ellipse cx="88" cy="54" rx="19" ry="47" fill="'+c+'" transform="rotate(-15 88 54)"/><ellipse cx="152" cy="54" rx="19" ry="47" fill="'+c+'" transform="rotate(15 152 54)"/><ellipse cx="88" cy="55" rx="8" ry="32" fill="#f5dfe3" transform="rotate(-15 88 55)"/><ellipse cx="152" cy="55" rx="8" ry="32" fill="#f5dfe3" transform="rotate(15 152 55)"/>';
+ if(state.species==="kitty") ears='<path d="M65 91 L66 27 Q69 13 81 27 L111 67Z" fill="'+c+'" stroke="#b99da9" stroke-width="2"/><path d="M175 91 L174 27 Q171 13 159 27 L129 67Z" fill="'+c+'" stroke="#b99da9" stroke-width="2"/><path d="M75 55 L76 37 L91 65Z M165 55 L164 37 L149 65Z" fill="#f4dce1"/>';
+ if(state.species==="bear") ears='<circle cx="77" cy="78" r="25" fill="'+c+'"/><circle cx="163" cy="78" r="25" fill="'+c+'"/><circle cx="77" cy="78" r="12" fill="#f3dce0"/><circle cx="163" cy="78" r="12" fill="#f3dce0"/>';
+ const body=state.species==="blob"?'<path d="M47 153 Q38 78 82 81 Q103 56 120 78 Q144 56 163 81 Q205 82 193 153 Q188 194 120 194 Q52 194 47 153Z"':'<ellipse cx="120" cy="133" rx="77" ry="72"/>';
+ const face='<ellipse cx="94" cy="130" rx="5" ry="7" fill="#574b58"/><ellipse cx="146" cy="130" rx="5" ry="7" fill="#574b58"/><ellipse cx="79" cy="145" rx="11" ry="6" fill="#e9aeb9" opacity=".7"/><ellipse cx="161" cy="145" rx="11" ry="6" fill="#e9aeb9" opacity=".7"/><path d="M115 145 Q120 151 125 145" fill="none" stroke="#806779" stroke-width="2.5" stroke-linecap="round"/>';
+ return '<g>'+ears+'<ellipse cx="120" cy="140" rx="72" ry="65" fill="'+c+'" stroke="#b99da9" stroke-width="2"/><ellipse cx="120" cy="160" rx="35" ry="28" fill="#fff4ed" opacity=".65"/>'+face+'<path d="M57 164 Q43 179 57 185 Q70 187 74 174 M183 164 Q197 179 183 185 Q170 187 166 174" fill="'+c+'" stroke="#b99da9" stroke-width="2"/><circle cx="120" cy="91" r="5" fill="#fff" opacity=".5"/></g>';
+}
+function render(){
+ $("pet").innerHTML=petSVG();$("pet").classList.toggle("sleep",state.sleeping);
+ $("petName").textContent=state.name;$("nameInput").value=state.name;
+ const mood=state.sleeping?"Taking a tiny cozy nap.":state.lastMood||"Just happy to be here with you.";
+ $("mood").textContent=mood;$("statusText").textContent=state.sleeping?"Dreaming little dreams":"Feeling cozy";
+ [["food","food"],["joy","joy"],["energy","energy"],["love","love"]].forEach(([k,id])=>{$(id+"Bar").style.width=state[k]+"%";$(id+"Val").textContent=state[k]});
+ $("dayLabel").textContent=new Intl.DateTimeFormat(undefined,{weekday:"short",month:"short",day:"numeric"}).format(new Date());
+}
+function toast(msg){const el=$("toast");el.textContent=msg;el.classList.add("show");clearTimeout(moodTimer);moodTimer=setTimeout(()=>el.classList.remove("show"),1900)}
+function act(a){
+ state.sleeping=false;
+ if(a==="feed"){state.food=Math.min(100,state.food+15);state.joy=Math.min(100,state.joy+4);state.lastMood="Mmm! That was a lovely little snack. 🍓";toast("A yummy snack for "+state.name+"!")}
+ if(a==="play"){state.joy=Math.min(100,state.joy+15);state.energy=Math.max(0,state.energy-5);state.lastMood="That was so much fun!";toast("Playtime! ✨")}
+ if(a==="pet"){state.love=Math.min(100,state.love+14);state.joy=Math.min(100,state.joy+5);state.lastMood="A cuddle makes everything extra cozy. ♡";toast("A little cuddle. ♡")}
+ if(a==="rest"){state.sleeping=true;state.energy=Math.min(100,state.energy+18);state.lastMood="Shhh… sweetest little dreams.";toast("Resting together. 🌙")}
+ persist();render();
+}
+document.querySelectorAll("[data-action]").forEach(b=>b.addEventListener("click",()=>act(b.dataset.action)));
+let draft={...state};
+function openCustomize(){draft={...state};$("nameInput").value=draft.name;document.querySelectorAll("[data-species]").forEach(b=>b.classList.toggle("selected",b.dataset.species===draft.species));document.querySelectorAll("[data-color]").forEach(b=>b.classList.toggle("selected",b.dataset.color===draft.color));$("customModal").classList.add("open")}
+$("customizeTop").onclick=openCustomize;$("resetBtn").onclick=openCustomize;
+document.querySelectorAll("[data-species]").forEach(b=>b.onclick=()=>{draft.species=b.dataset.species;document.querySelectorAll("[data-species]").forEach(x=>x.classList.toggle("selected",x===b))});
+document.querySelectorAll("[data-color]").forEach(b=>b.onclick=()=>{draft.color=b.dataset.color;document.querySelectorAll("[data-color]").forEach(x=>x.classList.toggle("selected",x===b))});
+$("saveCustomize").onclick=()=>{state.name=$("nameInput").value.trim()||"Mochi";state.species=draft.species;state.color=draft.color;state.sleeping=false;state.lastMood="Hello, little friend! So happy to meet you. ♡";persist();$("customModal").classList.remove("open");render();toast("Your little friend is ready! ♡")};
+$("cancelCustomize").onclick=()=> $("customModal").classList.remove("open");
+$("customModal").addEventListener("click",e=>{if(e.target===$("customModal"))$("customModal").classList.remove("open")});
+render();
+if(!localStorage.getItem("littleCompanion"))openCustomize();
+</script>
+</body></html>
