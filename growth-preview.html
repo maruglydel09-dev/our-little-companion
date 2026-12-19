@@ -14,7 +14,7 @@ function petSVG(){
  if(state.species==="bunny") ears='<ellipse cx="88" cy="54" rx="19" ry="47" fill="'+c+'" transform="rotate(-15 88 54)"/><ellipse cx="152" cy="54" rx="19" ry="47" fill="'+c+'" transform="rotate(15 152 54)"/><ellipse cx="88" cy="55" rx="8" ry="32" fill="#f5dfe3" transform="rotate(-15 88 55)"/><ellipse cx="152" cy="55" rx="8" ry="32" fill="#f5dfe3" transform="rotate(15 152 55)"/>';
  if(state.species==="kitty") ears='<path d="M65 91 L66 27 Q69 13 81 27 L111 67Z" fill="'+c+'" stroke="#b99da9" stroke-width="2"/><path d="M175 91 L174 27 Q171 13 159 27 L129 67Z" fill="'+c+'" stroke="#b99da9" stroke-width="2"/><path d="M75 55 L76 37 L91 65Z M165 55 L164 37 L149 65Z" fill="#f4dce1"/>';
  if(state.species==="bear") ears='<circle cx="77" cy="78" r="25" fill="'+c+'"/><circle cx="163" cy="78" r="25" fill="'+c+'"/><circle cx="77" cy="78" r="12" fill="#f3dce0"/><circle cx="163" cy="78" r="12" fill="#f3dce0"/>';
- const phase=companionCreatedAt&&Date.now()-Date.parse(companionCreatedAt)>=21*86400000?"Adult":companionCreatedAt&&Date.now()-Date.parse(companionCreatedAt)>=7*86400000?"Teen":"Baby";
+ const phase=window.previewPhase||"Baby";
  let body=phase==="Baby"
   ?'<ellipse cx="120" cy="128" rx="73" ry="68" fill="'+c+'" stroke="#b99da9" stroke-width="2"/><ellipse cx="120" cy="171" rx="43" ry="30" fill="'+c+'" stroke="#b99da9" stroke-width="2"/>'
   :phase==="Teen"
