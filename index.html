@@ -12,6 +12,28 @@ button,input{font:inherit}button{border:0;cursor:pointer;color:inherit}.wrap{max
 .grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(250px,.7fr);gap:16px}.panel{background:#ffffffb8;border:1px solid #fff;border-radius:26px;box-shadow:var(--shadow);padding:18px}.stage{min-height:410px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;overflow:hidden;position:relative;background:linear-gradient(180deg,#fff8f4,#f4edf7 68%,#e9e8f1)}.stage:before,.stage:after{content:"✦";position:absolute;color:#e3cbd7;font-size:19px}.stage:before{top:25px;left:10%}.stage:after{top:65px;right:12%;font-size:13px}.roomtop{width:100%;display:flex;justify-content:space-between;align-items:center;color:#a18c9d;font-size:12px}.roomtop strong{color:#786778;font-size:13px}.pet-wrap{width:100%;display:flex;align-items:center;justify-content:center;flex:1;min-height:235px;position:relative}.pet-wrap:after{content:"";position:absolute;width:210px;height:24px;border-radius:50%;background:#9c829a1a;bottom:25px;filter:blur(4px)}#pet{width:min(72%,260px);height:220px;z-index:1;overflow:visible;animation:bob 3.4s ease-in-out infinite;filter:drop-shadow(0 9px 6px #79657916)}#pet.sleep{animation:none;transform:translateY(9px)}@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}.petname{font-size:21px;font-weight:850;margin:0}.mood{font-size:12px;color:#9c8798;margin:5px 0 13px}.floor{display:flex;gap:8px;align-items:center;justify-content:center;padding:11px 15px;background:#ffffff9c;border-radius:99px;font-size:11px;color:#927e8d;margin-bottom:2px}.side{display:flex;flex-direction:column;gap:14px}.section-title{font-size:14px;font-weight:850;margin:0 0 12px}.stats{display:grid;gap:12px}.statline{display:grid;grid-template-columns:75px 1fr 30px;align-items:center;gap:8px;font-size:12px}.track{height:8px;border-radius:9px;background:#eee8ee;overflow:hidden}.fill{height:100%;width:75%;border-radius:9px;background:linear-gradient(90deg,#e7b4c6,#d6c6e9);transition:width .3s}.statline:nth-child(2) .fill{background:linear-gradient(90deg,#c8dcbf,#e3d7b5)}.statline:nth-child(3) .fill{background:linear-gradient(90deg,#c7d5e8,#d8c9e8)}.statline:nth-child(4) .fill{background:linear-gradient(90deg,#f0d5b5,#e9b8c8)}.actions{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.action{background:#fff;border:1px solid #f0e7ee;border-radius:16px;padding:12px 9px;display:flex;align-items:center;gap:9px;text-align:left;transition:transform .15s,background .15s}.action:active{transform:scale(.97);background:#fff6fa}.action .emoji{font-size:21px}.action b{display:block;font-size:12px}.action small{display:block;font-size:10px;color:#a28e9d;margin-top:2px}.hint{font-size:11px;color:#a08c9b;line-height:1.5;margin:10px 2px 0}.bottom{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-top:15px;color:#9c8998;font-size:10px}.pill{border-radius:99px;padding:8px 11px;background:#f7eff4;color:#927c8e;font-size:11px}.modal{position:fixed;inset:0;background:#4d3e4c66;display:none;align-items:center;justify-content:center;padding:18px;z-index:5}.modal.open{display:flex}.dialog{background:#fffaf7;border-radius:25px;padding:22px;width:min(100%,440px);box-shadow:0 20px 70px #47334844;max-height:90svh;overflow:auto}.dialog h2{margin:0 0 6px;font-size:21px}.dialog p{font-size:12px;color:#9a8795;line-height:1.5;margin:0 0 16px}.choices{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0 16px}.choice{background:#f5edf3;border:2px solid transparent;border-radius:15px;padding:9px 4px;font-size:11px}.choice.selected{border-color:#d9aabe;background:#fff4f8}.choice .mini{font-size:26px;display:block;margin-bottom:4px}.swatches{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0 18px}.swatch{width:31px;height:31px;border-radius:50%;border:3px solid white;box-shadow:0 0 0 1px #dfd2dc}.swatch.selected{box-shadow:0 0 0 2px #9f7d98}.field{width:100%;border:1px solid #eadde6;border-radius:13px;padding:12px;background:#fff;font-size:14px;outline:none}.primary{background:#dbaec1;color:#fff;border-radius:99px;padding:12px 18px;font-weight:800;font-size:13px}.secondary{background:#f2eaf1;color:#8b7888;border-radius:99px;padding:12px 16px;font-size:13px}.dialog-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}.toast{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom));left:50%;transform:translate(-50%,20px);background:#625264;color:white;border-radius:99px;padding:11px 17px;font-size:12px;opacity:0;transition:.25s;pointer-events:none;z-index:9;white-space:nowrap}.toast.show{opacity:1;transform:translate(-50%,0)}
 @media(max-width:680px){body{padding-left:12px;padding-right:12px}.wrap{padding-top:17px}.grid{grid-template-columns:1fr}.stage{min-height:350px;padding:16px}.pet-wrap{min-height:205px}.side{display:grid;grid-template-columns:1fr}.panel{border-radius:22px}.actions{grid-template-columns:repeat(4,minmax(0,1fr))}.action{padding:10px 5px;display:flex;flex-direction:column;text-align:center;gap:4px}.action .emoji{font-size:22px}.action small{display:none}.action b{font-size:10px}.bottom{padding:0 3px}.choices{grid-template-columns:repeat(4,1fr)}}
 @media(max-width:370px){.actions{grid-template-columns:repeat(2,1fr)}.action{flex-direction:row;text-align:left;padding:11px}.action small{display:block}}
+
+.featurebar{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.featurebtn{background:#fff;border:1px solid #f0e7ee;border-radius:14px;padding:10px 7px;font-size:11px;font-weight:800;color:#826f80}
+.featurebtn span{display:block;font-size:19px;margin-bottom:3px}
+.stage.room-sky{background:linear-gradient(180deg,#eaf4fb,#e8e4f4 70%,#dce9ed)}
+.stage.room-garden{background:linear-gradient(180deg,#f1f8e9,#e6f0df 70%,#d7e5d2)}
+.stage.room-sunset{background:linear-gradient(180deg,#fff0df,#f7dce1 70%,#ead7e8)}
+.stage.room-night{background:linear-gradient(180deg,#34344f,#555071 72%,#77728e);color:#fff}
+.stage.room-night .roomtop,.stage.room-night .roomtop strong,.stage.room-night .mood,.stage.room-night .petname{color:#fff}
+.stage.room-night .floor{background:#ffffff20;color:#fff}
+#pet{cursor:pointer;touch-action:manipulation}
+.dialog .feature-options{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}
+.feature-option{background:#f5edf3;border:2px solid transparent;border-radius:14px;padding:10px 5px;font-size:11px}
+.feature-option.selected{border-color:#d9aabe;background:#fff4f8}
+.feature-option strong{display:block;font-size:23px;margin-bottom:4px}
+.memory-list{display:grid;gap:8px;max-height:250px;overflow:auto}
+.memory{padding:10px 12px;background:#f8f1f5;border-radius:13px;font-size:12px;line-height:1.45}
+.memory small{display:block;color:#a18d9c;margin-top:4px}
+.game-board{height:230px;border-radius:18px;background:linear-gradient(145deg,#f9edf4,#e9e4f5);position:relative;overflow:hidden;margin:12px 0}
+.star-target{position:absolute;background:none;font-size:28px;padding:8px;animation:twinkle .7s infinite alternate}
+@keyframes twinkle{to{transform:scale(1.18) rotate(12deg)}}
+@media(max-width:680px){.featurebar{gap:6px}.featurebtn{padding:9px 4px;font-size:10px}}
 </style>
 </head>
 <body>
@@ -22,7 +44,7 @@ button,input{font:inherit}button{border:0;cursor:pointer;color:inherit}.wrap{max
 <div class="roomtop"><strong>♡ our cozy little room</strong><span id="dayLabel">A lovely day</span></div>
 <div class="pet-wrap"><svg id="pet" viewBox="0 0 240 220" role="img" aria-label="Your little companion"></svg></div>
 <div style="text-align:center"><h2 class="petname" id="petName">Mochi</h2><p class="mood" id="mood">Just happy to be here with you.</p></div>
-<div class="floor"><span>☁</span><span id="statusText">Feeling cozy</span><span>✦</span></div>
+<div class="floor"><span>☁</span><span id="statusText">Feeling cozy</span><span>✦</span></div><div class="featurebar"><button class="featurebtn" id="wardrobeBtn"><span>🎀</span>Dress up</button><button class="featurebtn" id="roomBtn"><span>🏡</span>Room</button><button class="featurebtn" id="gameBtn"><span>⭐</span>Star hunt</button></div>
 </section>
 <aside class="side">
 <section class="panel"><h3 class="section-title">Little feelings</h3><div class="stats" id="stats">
@@ -39,7 +61,7 @@ button,input{font:inherit}button{border:0;cursor:pointer;color:inherit}.wrap{max
 </div></section>
 </aside>
 </main>
-<footer class="bottom"><span>Made for two, cared for together ♡</span><button class="pill" id="resetBtn">Start a new little friend</button></footer>
+<footer class="bottom"><span>Made for two, cared for together ♡</span><button class="pill" id="memoriesBtn">♡ Little memories</button><button class="pill" id="resetBtn">Start a new little friend</button></footer>
 </div>
 <div class="modal" id="customModal"><div class="dialog"><h2>Meet your little friend</h2><p>Choose a look you both like. You can change it anytime.</p>
 <label style="font-size:12px;font-weight:800">Choose a shape</label><div class="choices" id="speciesChoices">
@@ -51,10 +73,10 @@ button,input{font:inherit}button{border:0;cursor:pointer;color:inherit}.wrap{max
 <label style="font-size:12px;font-weight:800;display:block;margin-bottom:7px" for="nameInput">Give them a name</label><input class="field" id="nameInput" maxlength="18" placeholder="e.g. Mochi">
 <div class="dialog-actions"><button class="secondary" id="cancelCustomize">Not now</button><button class="primary" id="saveCustomize">Let's meet!</button></div>
 </div></div>
-<div class="toast" id="toast"></div>
+<div class="modal" id="featureModal"><div class="dialog" id="featureDialog"></div></div><div class="toast" id="toast"></div>
 <script>
 const defaults={name:"Mochi",species:"bunny",color:"#e9c7c4",food:80,joy:80,energy:80,love:80};
-let state={...defaults,...(JSON.parse(localStorage.getItem("littleCompanion")||"{}"))};
+let state={...defaults,accessory:"none",room:"classic",memories:[],stars:0,...(JSON.parse(localStorage.getItem("littleCompanion")||"{}"))};
 let moodTimer;
 const $=id=>document.getElementById(id);
 function persist(){localStorage.setItem("littleCompanion",JSON.stringify(state));}
@@ -65,10 +87,16 @@ function petSVG(){
  if(state.species==="bear") ears='<circle cx="77" cy="78" r="25" fill="'+c+'"/><circle cx="163" cy="78" r="25" fill="'+c+'"/><circle cx="77" cy="78" r="12" fill="#f3dce0"/><circle cx="163" cy="78" r="12" fill="#f3dce0"/>';
  const body=state.species==="blob"?'<path d="M47 153 Q38 78 82 81 Q103 56 120 78 Q144 56 163 81 Q205 82 193 153 Q188 194 120 194 Q52 194 47 153Z"':'<ellipse cx="120" cy="133" rx="77" ry="72"/>';
  const face='<ellipse cx="94" cy="130" rx="5" ry="7" fill="#574b58"/><ellipse cx="146" cy="130" rx="5" ry="7" fill="#574b58"/><ellipse cx="79" cy="145" rx="11" ry="6" fill="#e9aeb9" opacity=".7"/><ellipse cx="161" cy="145" rx="11" ry="6" fill="#e9aeb9" opacity=".7"/><path d="M115 145 Q120 151 125 145" fill="none" stroke="#806779" stroke-width="2.5" stroke-linecap="round"/>';
- return '<g>'+ears+'<ellipse cx="120" cy="140" rx="72" ry="65" fill="'+c+'" stroke="#b99da9" stroke-width="2"/><ellipse cx="120" cy="160" rx="35" ry="28" fill="#fff4ed" opacity=".65"/>'+face+'<path d="M57 164 Q43 179 57 185 Q70 187 74 174 M183 164 Q197 179 183 185 Q170 187 166 174" fill="'+c+'" stroke="#b99da9" stroke-width="2"/><circle cx="120" cy="91" r="5" fill="#fff" opacity=".5"/></g>';
+ let accessory="";
+ if(state.accessory==="bow")accessory='<path d="M103 79 Q82 58 80 78 Q81 96 108 88 Q120 99 132 88 Q160 96 160 78 Q157 58 137 79 L120 85Z" fill="#d98eae" stroke="#fff" stroke-width="2"/><circle cx="120" cy="86" r="6" fill="#f7d7e4"/>';
+ if(state.accessory==="flower")accessory='<g transform="translate(153 78)"><circle cx="0" cy="-9" r="7" fill="#f4b8c8"/><circle cx="9" cy="0" r="7" fill="#f4b8c8"/><circle cx="0" cy="9" r="7" fill="#f4b8c8"/><circle cx="-9" cy="0" r="7" fill="#f4b8c8"/><circle r="5" fill="#f5d88f"/></g>';
+ if(state.accessory==="crown")accessory='<path d="M91 84 L87 59 L105 73 L120 51 L135 73 L153 59 L149 84Z" fill="#f2d58b" stroke="#c9a85e" stroke-width="2"/><circle cx="120" cy="63" r="4" fill="#fff"/>';
+ if(state.accessory==="scarf")accessory='<path d="M72 173 Q120 190 168 173 L162 190 Q120 205 78 190Z" fill="#b6c9bb" stroke="#8da995" stroke-width="2"/>';
+ return '<g>'+ears+'<ellipse cx="120" cy="140" rx="72" ry="65" fill="'+c+'" stroke="#b99da9" stroke-width="2"/><ellipse cx="120" cy="160" rx="35" ry="28" fill="#fff4ed" opacity=".65"/>'+face+'<path d="M57 164 Q43 179 57 185 Q70 187 74 174 M183 164 Q197 179 183 185 Q170 187 166 174" fill="'+c+'" stroke="#b99da9" stroke-width="2"/><circle cx="120" cy="91" r="5" fill="#fff" opacity=".5"/>'+accessory+'</g>';
 }
 function render(){
- $("pet").innerHTML=petSVG();$("pet").classList.toggle("sleep",state.sleeping);
+ $("pet").innerHTML=petSVG();
+ document.querySelector(".stage").className="panel stage room-"+(state.room||"classic");$("pet").classList.toggle("sleep",state.sleeping);
  $("petName").textContent=state.name;$("nameInput").value=state.name;
  const mood=state.sleeping?"Taking a tiny cozy nap.":state.lastMood||"Just happy to be here with you.";
  $("mood").textContent=mood;$("statusText").textContent=state.sleeping?"Dreaming little dreams":"Feeling cozy";
@@ -76,13 +104,14 @@ function render(){
  $("dayLabel").textContent=new Intl.DateTimeFormat(undefined,{weekday:"short",month:"short",day:"numeric"}).format(new Date());
 }
 function toast(msg){const el=$("toast");el.textContent=msg;el.classList.add("show");clearTimeout(moodTimer);moodTimer=setTimeout(()=>el.classList.remove("show"),1900)}
+function remember(message){state.memories=state.memories||[];state.memories.unshift({message,time:new Date().toLocaleString()});state.memories=state.memories.slice(0,30)}
 function act(a){
  state.sleeping=false;
  if(a==="feed"){state.food=Math.min(100,state.food+15);state.joy=Math.min(100,state.joy+4);state.lastMood="Mmm! That was a lovely little snack. 🍓";toast("A yummy snack for "+state.name+"!")}
  if(a==="play"){state.joy=Math.min(100,state.joy+15);state.energy=Math.max(0,state.energy-5);state.lastMood="That was so much fun!";toast("Playtime! ✨")}
  if(a==="pet"){state.love=Math.min(100,state.love+14);state.joy=Math.min(100,state.joy+5);state.lastMood="A cuddle makes everything extra cozy. ♡";toast("A little cuddle. ♡")}
  if(a==="rest"){state.sleeping=true;state.energy=Math.min(100,state.energy+18);state.lastMood="Shhh… sweetest little dreams.";toast("Resting together. 🌙")}
- persist();render();
+ remember(({feed:"Shared a strawberry snack",play:"Had a playful moment",pet:"Shared a cuddle",rest:"Took a cozy rest"})[a]);persist();render();
 }
 document.querySelectorAll("[data-action]").forEach(b=>b.addEventListener("click",()=>act(b.dataset.action)));
 let draft={...state};
@@ -93,6 +122,17 @@ document.querySelectorAll("[data-color]").forEach(b=>b.onclick=()=>{draft.color=
 $("saveCustomize").onclick=()=>{state.name=$("nameInput").value.trim()||"Mochi";state.species=draft.species;state.color=draft.color;state.sleeping=false;state.lastMood="Hello, little friend! So happy to meet you. ♡";persist();$("customModal").classList.remove("open");render();toast("Your little friend is ready! ♡")};
 $("cancelCustomize").onclick=()=> $("customModal").classList.remove("open");
 $("customModal").addEventListener("click",e=>{if(e.target===$("customModal"))$("customModal").classList.remove("open")});
+
+$("pet").addEventListener("click",()=>{state.sleeping=false;state.love=Math.min(100,state.love+2);state.lastMood="Boop! A tiny nose boop just happened. ♡";remember("Gave "+state.name+" a gentle nose boop");persist();render();toast("Boop! ♡")});
+function openFeature(html){$("featureDialog").innerHTML=html;$("featureModal").classList.add("open")}
+$("featureModal").addEventListener("click",e=>{if(e.target===$("featureModal"))$("featureModal").classList.remove("open")});
+$("wardrobeBtn").onclick=()=>{openFeature('<h2>Little wardrobe</h2><p>Pick a tiny accessory for your companion.</p><div class="feature-options">'+[['none','✨','No accessory'],['bow','🎀','Bow'],['flower','🌼','Flower'],['crown','👑','Crown'],['scarf','🧣','Scarf']].map(([v,em,t])=>'<button class="feature-option '+(state.accessory===v?'selected':'')+'" data-accessory="'+v+'"><strong>'+em+'</strong>'+t+'</button>').join('')+'</div><div class="dialog-actions"><button class="secondary" data-close>Close</button></div>');document.querySelectorAll("[data-accessory]").forEach(b=>b.onclick=()=>{state.accessory=b.dataset.accessory;remember("Changed outfit: "+b.textContent.trim());persist();render();$("featureModal").classList.remove("open");toast("Looking adorable! ✨")});document.querySelector("[data-close]").onclick=()=>$("featureModal").classList.remove("open")};
+$("roomBtn").onclick=()=>{openFeature('<h2>A room of your own</h2><p>Choose the atmosphere for your little home.</p><div class="feature-options">'+[['classic','🏡','Cozy'],['sky','☁️','Cloud room'],['garden','🌿','Garden'],['sunset','🌇','Sunset'],['night','🌙','Starlight']].map(([v,em,t])=>'<button class="feature-option '+(state.room===v?'selected':'')+'" data-room="'+v+'"><strong>'+em+'</strong>'+t+'</button>').join('')+'</div><div class="dialog-actions"><button class="secondary" data-close>Close</button></div>');document.querySelectorAll("[data-room]").forEach(b=>b.onclick=()=>{state.room=b.dataset.room;remember("Changed room: "+b.textContent.trim());persist();render();$("featureModal").classList.remove("open");toast("A fresh little atmosphere! 🏡")});document.querySelector("[data-close]").onclick=()=>$("featureModal").classList.remove("open")};
+$("memoriesBtn").onclick=()=>{const items=state.memories||[];openFeature('<h2>Our little memories ♡</h2><p>A tiny scrapbook of moments saved on this device.</p><div class="memory-list">'+(items.length?items.map(m=>'<div class="memory">'+m.message+'<small>'+m.time+'</small></div>').join(''):'<div class="memory">Your first little memory is waiting to be made. ♡</div>')+'</div><div class="dialog-actions"><button class="secondary" data-close>Close</button></div>');document.querySelector("[data-close]").onclick=()=>$("featureModal").classList.remove("open")};
+let gameCount=0,gameTimer=null,gameSpawner=null;
+$("gameBtn").onclick=()=>{gameCount=0;startGame()};
+function startGame(){openFeature('<h2>Star hunt ✨</h2><p>Tap the little stars as they appear. Find five before the round ends!</p><div style="display:flex;justify-content:space-between;font-size:12px"><b id="gameScore">Stars: 0 / 5</b><span id="gameClock">20 seconds</span></div><div class="game-board" id="gameBoard"></div><div class="dialog-actions"><button class="secondary" data-close>Maybe later</button></div>');document.querySelector("[data-close]").onclick=()=>{clearInterval(gameTimer);clearInterval(gameSpawner);$("featureModal").classList.remove("open")};let seconds=20;const board=$("gameBoard");function spawn(){if(!board.isConnected)return;const star=document.createElement("button");star.className="star-target";star.textContent="⭐";star.style.left=Math.random()*78+"%";star.style.top=Math.random()*72+"%";star.onclick=()=>{gameCount++;$("gameScore").textContent="Stars: "+gameCount+" / 5";star.remove();if(gameCount>=5){clearInterval(gameTimer);clearInterval(gameSpawner);state.stars=(state.stars||0)+5;state.joy=Math.min(100,state.joy+8);state.lastMood="We found five shiny stars together!";remember("Found five stars together in Star Hunt");persist();render();board.innerHTML='<div style="text-align:center;padding:76px 8px;font-weight:800">You did it! Five shiny stars! 🌟</div>';toast("You found 5 stars! +5 star keepsakes")}};board.appendChild(star);setTimeout(()=>star.remove(),1300)}spawn();gameSpawner=setInterval(()=>{if(!board.isConnected||gameCount>=5){clearInterval(gameSpawner);return}spawn()},700);gameTimer=setInterval(()=>{seconds--;$("gameClock").textContent=seconds+" seconds";if(seconds<=0){clearInterval(gameTimer);clearInterval(gameSpawner);if(gameCount<5)board.innerHTML='<div style="text-align:center;padding:76px 8px">Lovely try! There are always more stars. ♡</div>'}},1000)}
+
 render();
 if(!localStorage.getItem("littleCompanion"))openCustomize();
 </script>
