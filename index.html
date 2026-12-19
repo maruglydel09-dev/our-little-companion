@@ -37,6 +37,27 @@ button,input{font:inherit}button{border:0;cursor:pointer;color:inherit}.wrap{max
 @media(max-width:680px){.featurebar{gap:6px}.featurebtn{padding:9px 4px;font-size:10px}}
 .activity-bath .activity-scene.bathing .activity-pet{animation:bath-bob .75s ease-in-out infinite}.activity-bath .activity-scene.bathing:after{content:"🫧 ･ﾟ✧ 🫧";position:absolute;top:18px;font-size:23px;letter-spacing:9px;animation:bubble-rise 1.8s ease-in-out infinite}.activity-bath .activity-scene{position:relative;overflow:hidden}.activity-bath .activity-scene.bathing .activity-prop{animation:water-slosh .8s ease-in-out infinite alternate}.activity-rest .activity-scene.sleeping .activity-pet{animation:doze 3s ease-in-out infinite}.activity-rest .activity-scene.sleeping:after{content:"Z z z";position:absolute;right:18%;top:25px;font-weight:800;color:#fff;font-size:19px;letter-spacing:4px;animation:zzz 2s ease-in-out infinite}.activity-rest .activity-scene{position:relative;overflow:hidden}.activity-rest .activity-scene.sleeping .activity-prop{animation:night-glow 2s ease-in-out infinite alternate}@keyframes bath-bob{0%,100%{transform:translateY(3px) scale(1)}50%{transform:translateY(-9px) scale(1.04)}}@keyframes bubble-rise{0%{transform:translateY(24px);opacity:.15}50%{opacity:1}100%{transform:translateY(-20px);opacity:.1}}@keyframes water-slosh{to{transform:rotate(8deg) scale(1.08)}}@keyframes doze{0%,100%{transform:translateY(3px) scaleY(.94)}50%{transform:translateY(8px) scaleY(.9)}}@keyframes zzz{0%,100%{transform:translateY(8px);opacity:.45}50%{transform:translateY(-8px);opacity:1}}@keyframes night-glow{to{filter:drop-shadow(0 0 12px #fff3a8);transform:scale(1.06)}}
 .activity-pet-visual{width:150px;height:138px;display:grid;place-items:center;font-size:initial;animation:none!important}.activity-pet-visual svg{width:100%;height:100%;overflow:visible}.activity-pet-visual .pet-pose{transform-box:fill-box;transform-origin:center;transition:transform .35s ease}.activity-pet-visual.pose-cuddle .pet-pose{animation:pet-cuddle .65s ease-in-out infinite alternate}.activity-pet-visual.pose-play .pet-pose{animation:pet-play .42s ease-in-out infinite alternate}.activity-pet-visual.pose-eat .pet-pose{animation:pet-nibble .28s ease-in-out infinite alternate}.activity-pet-visual.pose-happy .pet-pose{animation:pet-happy .55s ease-in-out 3}.activity-pet-visual.pose-pat .pet-pose{animation:pet-pat .45s ease-in-out infinite alternate}@keyframes pet-cuddle{from{transform:rotate(-8deg) translate(-5px,3px) scale(.98)}to{transform:rotate(8deg) translate(5px,-3px) scale(1.04)}}@keyframes pet-play{from{transform:translate(-7px,-2px) rotate(-9deg)}to{transform:translate(7px,-8px) rotate(9deg)}}@keyframes pet-nibble{from{transform:translateY(0) scaleY(1)}to{transform:translateY(3px) scaleY(.96)}}@keyframes pet-happy{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-12px) rotate(6deg)}}@keyframes pet-pat{from{transform:translateY(0) scale(1)}to{transform:translateY(3px) scale(.98)}}.activity-pet-visual.pose-sleep .pet-pose{animation:pet-sleep-pose 3s ease-in-out infinite}.activity-pet-visual.pose-wake .pet-pose{animation:pet-wake-pose .8s ease-out 1}.activity-pet-visual.pose-scrub .pet-pose{animation:pet-scrub-pose .6s ease-in-out infinite alternate}.activity-pet-visual.pose-rinse .pet-pose{animation:pet-rinse-pose .8s ease-in-out infinite}.activity-pet-visual.pose-bath .pet-pose{animation:pet-float-pose 1s ease-in-out infinite}.activity-pet-visual.pose-towel .pet-pose{animation:pet-fluff-pose .8s ease-in-out infinite alternate}@keyframes pet-sleep-pose{0%,100%{transform:rotate(82deg) translateY(7px) scale(.92,.9)}50%{transform:rotate(82deg) translateY(11px) scale(.92,.88)}}@keyframes pet-wake-pose{0%{transform:rotate(82deg) scale(.9)}60%{transform:rotate(-7deg) scale(1.06)}100%{transform:rotate(0) scale(1)}}@keyframes pet-scrub-pose{to{transform:rotate(5deg) translateY(-4px)}}@keyframes pet-rinse-pose{0%,100%{transform:translateY(0)}50%{transform:translateY(5px) rotate(-3deg)}}@keyframes pet-float-pose{0%,100%{transform:translateY(5px) rotate(-4deg)}50%{transform:translateY(-5px) rotate(4deg)}}@keyframes pet-fluff-pose{to{transform:scale(1.04) rotate(2deg)}}
+
+/* Little personality: expressive faces and gentle whole-body poses. */
+#pet.expression-blink .pet-eye{transform-box:fill-box;transform-origin:center;animation:eye-blink 3.8s ease-in-out infinite}
+#pet.expression-pout{animation:pet-pout 1.1s ease-in-out}
+#pet.expression-curious{animation:pet-curious 1.2s ease-in-out}
+#pet.expression-embarrassed{animation:pet-shy 1.3s ease-in-out}
+#pet.expression-laugh{animation:pet-laugh .5s ease-in-out 3}
+#pet.pose-sit{animation:pose-sit 2.4s ease-in-out}
+#pet.pose-lie{animation:pose-lie 3s ease-in-out}
+#pet.pose-stretch{animation:pose-stretch 1.7s ease-in-out}
+#pet.pose-walk{animation:pose-walk 1.8s ease-in-out}
+@keyframes eye-blink{0%,43%,47%,100%{transform:scaleY(1)}45%{transform:scaleY(.12)}}
+@keyframes pet-pout{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(3px) scale(.97,1.02)}}
+@keyframes pet-curious{0%,100%{transform:rotate(0)}35%{transform:rotate(-8deg) translateY(-3px)}70%{transform:rotate(5deg)}}
+@keyframes pet-shy{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-5px) rotate(-5deg) scale(.98)}}
+@keyframes pet-laugh{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-9px) rotate(5deg)}}
+@keyframes pose-sit{0%,100%{transform:translateY(0) scale(1)}45%,75%{transform:translateY(8px) scale(1.04,.91)}}
+@keyframes pose-lie{0%,100%{transform:translateY(0) rotate(0) scale(1)}50%{transform:translateY(12px) rotate(8deg) scale(1.04,.88)}}
+@keyframes pose-stretch{0%,100%{transform:scale(1) translateY(0)}35%{transform:scale(1.08,.92) translateY(5px)}65%{transform:scale(.96,1.08) translateY(-8px)}}
+@keyframes pose-walk{0%,100%{transform:translateX(0) rotate(0)}25%{transform:translateX(-9px) rotate(-4deg)}50%{transform:translateX(0) translateY(-4px)}75%{transform:translateX(9px) rotate(4deg)}}
+
 </style>
 </head>
 <body>
@@ -97,6 +118,12 @@ function petSVG(){
  if(expression==="excited") { eyes='<path d="M86 132 Q94 119 102 132 M138 132 Q146 119 154 132" fill="none" stroke="#574b58" stroke-width="3.5" stroke-linecap="round"/>'; mouth='<path d="M112 143 Q120 158 128 143Z" fill="#a96f83"/>'; }
  if(expression==="surprised") { eyes='<circle cx="94" cy="130" r="7" fill="#574b58"/><circle cx="146" cy="130" r="7" fill="#574b58"/><circle cx="96" cy="127" r="2" fill="#fff"/><circle cx="148" cy="127" r="2" fill="#fff"/>'; mouth='<ellipse cx="120" cy="148" rx="5" ry="7" fill="#a96f83"/>'; }
  if(expression==="love") { eyes='<path d="M94 136 C72 121 82 111 94 124 C106 111 116 121 94 136Z M146 136 C124 121 134 111 146 124 C158 111 168 121 146 136Z" fill="#d77c9f"/>'; mouth='<path d="M112 145 Q120 155 128 145" fill="none" stroke="#806779" stroke-width="2.5" stroke-linecap="round"/>'; }
+
+ if(expression==="pout"){eyes='<path d="M86 132 Q94 128 102 132 M138 132 Q146 128 154 132" fill="none" stroke="#574b58" stroke-width="3" stroke-linecap="round"/>';mouth='<path d="M112 151 Q120 143 128 151" fill="none" stroke="#806779" stroke-width="3" stroke-linecap="round"/>';}
+ if(expression==="curious"){eyes='<circle cx="94" cy="130" r="6" fill="#574b58"/><circle cx="146" cy="130" r="6" fill="#574b58"/><circle cx="96" cy="128" r="2" fill="#fff"/><circle cx="148" cy="128" r="2" fill="#fff"/>';mouth='<ellipse cx="120" cy="148" rx="4" ry="5" fill="#a96f83"/>';}
+ if(expression==="embarrassed"){eyes='<path d="M86 132 Q94 137 102 132 M138 132 Q146 137 154 132" fill="none" stroke="#574b58" stroke-width="3" stroke-linecap="round"/>';mouth='<path d="M115 148 Q120 145 125 148" fill="none" stroke="#806779" stroke-width="2.5" stroke-linecap="round"/>';}
+ if(expression==="laugh"){eyes='<path d="M86 132 Q94 119 102 132 M138 132 Q146 119 154 132" fill="none" stroke="#574b58" stroke-width="3.5" stroke-linecap="round"/>';mouth='<path d="M110 143 Q120 164 130 143Z" fill="#a96f83"/>';}
+ if(expression==="blink"){eyes='<ellipse class="pet-eye" cx="94" cy="130" rx="5" ry="7" fill="#574b58"/><ellipse class="pet-eye" cx="146" cy="130" rx="5" ry="7" fill="#574b58"/>';}
  const face=eyes+'<ellipse cx="79" cy="145" rx="11" ry="6" fill="#e9aeb9" opacity=".7"/><ellipse cx="161" cy="145" rx="11" ry="6" fill="#e9aeb9" opacity=".7"/>'+mouth;
  let accessory="";
  if(state.accessory==="bow")accessory='<path d="M103 79 Q82 58 80 78 Q81 96 108 88 Q120 99 132 88 Q160 96 160 78 Q157 58 137 79 L120 85Z" fill="#d98eae" stroke="#fff" stroke-width="2"/><circle cx="120" cy="86" r="6" fill="#f7d7e4"/>';
@@ -106,8 +133,9 @@ function petSVG(){
  return '<g>'+ears+'<ellipse cx="120" cy="140" rx="72" ry="65" fill="'+c+'" stroke="#b99da9" stroke-width="2"/><ellipse cx="120" cy="160" rx="35" ry="28" fill="#fff4ed" opacity=".65"/>'+face+'<path d="M57 164 Q43 179 57 185 Q70 187 74 174 M183 164 Q197 179 183 185 Q170 187 166 174" fill="'+c+'" stroke="#b99da9" stroke-width="2"/><circle cx="120" cy="91" r="5" fill="#fff" opacity=".5"/>'+accessory+'</g>';
 }
 function render(){
+ ["pose-sit","pose-lie","pose-stretch","pose-walk"].forEach(c=>$("pet").classList.remove(c));
  $("pet").innerHTML=petSVG();
- const stageEl=document.querySelector(".stage");const activityOpen=$("roomActivity").classList.contains("active");stageEl.className="panel stage room-"+(state.room||"classic")+(activityOpen?" activity-mode":"");$("pet").classList.toggle("sleep",state.sleeping);$("pet").classList.toggle("idle-roam",!state.sleeping&&!activityOpen);
+ const stageEl=document.querySelector(".stage");const activityOpen=$("roomActivity").classList.contains("active");stageEl.className="panel stage room-"+(state.room||"classic")+(activityOpen?" activity-mode":"");$("pet").classList.toggle("sleep",state.sleeping);$("pet").classList.toggle("expression-"+(state.expression||"happy"),true);$("pet").classList.toggle("idle-roam",!state.sleeping&&!activityOpen);
  $("petName").textContent=state.name;$("nameInput").value=state.name;
  const mood=state.sleeping?"Taking a tiny cozy nap.":state.lastMood||"Just happy to be here with you.";
  $("mood").textContent=mood; $("petSpeech").textContent=state.speech||needLine();$("statusText").textContent=state.sleeping?"Dreaming little dreams":"Feeling cozy";
@@ -182,7 +210,23 @@ function openActivity(kind){
  draw();
 }
 
+
 render();
+let idleBeat=0;
+setInterval(()=>{
+ idleBeat++;
+ const trayOpen=$("roomActivity").classList.contains("active");
+ const modalOpen=$("customModal").classList.contains("open")||$("featureModal").classList.contains("open");
+ const pet=$("pet");
+ if(state.sleeping||trayOpen||modalOpen)return;
+ ["pose-sit","pose-lie","pose-stretch","pose-walk"].forEach(c=>pet.classList.remove(c));
+ const poses=["pose-sit","pose-stretch","pose-walk","pose-lie"];
+ pet.classList.add(poses[(idleBeat-1)%poses.length]);
+ if(idleBeat%3===0){
+  const lines=["May chika ako… nakalimutan ko. Cute kasi ako, distracted. 😌","Nag-iisip ako ng malalim. Anong snack kaya mamaya?","Plot twist: ako pala ang main character dito. ✨","Kung may Olympics sa pagiging cozy, gold medal tayo. 🏅","Uy, pahinga ka rin ha. Team petiks tayo today. ♡","May meeting kami ng mga stuffed toys. Confidential daw. 🧸"];
+  say(lines[Math.floor(Math.random()*lines.length)],["curious","laugh","embarrassed","pout"][Math.floor(Math.random()*4)]);
+ }
+},12000);
 if(!localStorage.getItem("littleCompanion"))openCustomize();
 </script>
 </body></html>
